@@ -1,0 +1,25 @@
+{
+  "models": [
+    {
+      "name": "gemini-2.5-flash",
+      "api_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+      "api_key": "AIzaSyB7BHbifBo6RUnaDnY",
+      "model_id": "gemini-2.5-flash",
+      "provider": "gemini"
+    },
+    {
+      "name": "gpt-5-mini",
+      "api_url": "https://api.openai.com/v1/responses",
+      "api_key": "sk-proj-VMuhv3NWKQs8PQPoMvsU5vTYguxhJnIzsa7EULdtwRMQ7nMpDxT3BlbkFJWEvxh1jbZGZRf9ZFoV5huFoowEbOtZScj8lvqP4zpREFsM4X5fin_owfs2cjIonmrETodyViQA",
+      "model_id": "gpt-5-mini",
+      "provider": "gpt"
+    }
+  ],
+  "evaluator": {
+    "name": "Evaluator-Gemini",
+    "api_url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent",
+    "api_key": "AIzaSyB7BH0ziIO-MX6RUnaDnY",
+    "model_id": "gemini-2.5-flash",
+    "provider": "gemini"
+  }
+}

@@ -1,0 +1,395 @@
+"id","group","model","question","expected_answer","criteria","model_answer","latency_ms","score","status"
+"1","Logic & Suy luận","gemini-2.5-flash","Nếu 3 con mèo bắt 3 con chuột trong 3 phút, thì cần bao nhiêu phút để 100 con mèo bắt 100 con chuột?","3 phút.","Đáp án đúng là 3 phút. Giải thích đúng logic: mỗi con mèo vẫn mất 3 phút để bắt 1 con chuột của nó.","Đây là một câu đố kinh điển!
+
+Nếu 3 con mèo bắt 3 con chuột trong 3 phút, điều đó có nghĩa là:
+*   Mỗi con mèo mất 3 phút để bắt 1 con chuột. (Vì chúng làm việc song song, mỗi con mèo bắt 1 con chuột trong cùng khoảng thời gian 3 phút).
+
+Do đó, nếu có 100 con mèo và 100 con chuột, mỗi con mèo sẽ bắt 1 con chuột. Và vì chúng lại làm việc song song, mỗi con mèo vẫn sẽ mất 3 phút để hoàn thành nhiệm vụ của mình.
+
+Vậy, cần **3 phút** để 100 con mèo bắt 100 con chuột.","5382","1.00","PASS"
+"2","Toán học","gemini-2.5-flash","Tính đạo hàm của hàm số f(x) = x^2 * sin(x).","f'(x) = 2x * sin(x) + x^2 * cos(x).","Đúng công thức đạo hàm tích. Kết quả phải chính xác các thành phần biến số.","Để tính đạo hàm của hàm số $f(x) = x^2 \sin(x)$, chúng ta sẽ sử dụng quy tắc tích (product rule).
+
+Quy tắc tích phát biểu rằng nếu $f(x) = u(x)v(x)$, thì $f'(x) = u'(x)v(x) + u(x)v'(x)$.
+
+Trong trường hợp này, chúng ta có:
+*   $u(x) = x^2$
+*   $v(x) = \sin(x)$
+
+Bây giờ, chúng ta cần tìm đạo hàm của từng phần:
+*   Đạo hàm của $u(x) = x^2$ là $u'(x) = \frac{d}{dx}(x^2) = 2x$.
+*   Đạo hàm của $v(x) = \sin(x)$ là $v'(x) = \frac{d}{dx}(\sin(x)) = \cos(x)$.
+
+Áp dụng quy tắc tích:
+$f'(x) = u'(x)v(x) + u(x)v'(x)$
+$f'(x) = (2x)(\sin(x)) + (x^2)(\cos(x))$
+$f'(x) = 2x \sin(x) + x^2 \cos(x)$
+
+Bạn cũng có thể nhóm thừa số chung $x$:
+$f'(x) = x(2 \sin(x) + x \cos(x))$
+
+Vậy, đạo hàm của hàm số $f(x) = x^2 \sin(x)$ là $\boxed{f'(x) = 2x \sin(x) + x^2 \cos(x)}$.","5809","1.00","PASS"
+"3","Lập trình (Python)","gemini-2.5-flash","Viết một hàm Python để kiểm tra xem một chuỗi có phải là Palindrome (chuỗi đối xứng) hay không.","def is_palindrome(s): return s == s[::-1]","Hàm chạy được không lỗi. Xử lý được các trường hợp cơ bản. Ưu tiên giải pháp tối ưu.","Tuyệt vời! Dưới đây là một hàm Python để kiểm tra xem một chuỗi có phải là Palindrome hay không, bao gồm cả việc xử lý các trường hợp phổ biến như chữ hoa/thường và dấu câu/khoảng trắng.
+
+### Định nghĩa Palindrome (Chuỗi đối xứng)
+
+Một chuỗi được gọi là Palindrome nếu nó đọc giống nhau từ trái sang phải và từ phải sang trái.
+*   **Ví dụ đơn giản:** ""madam"", ""racecar"", ""level""
+*   **Ví dụ phức tạp hơn (bỏ qua khoảng trắng và dấu câu, không phân biệt chữ hoa/thường):** ""A man, a plan, a canal: Panama!"", ""No lemon, no melon""
+
+### Hàm Python
+
+Chúng ta sẽ tạo hai phiên bản:
+1.  **Phiên bản đơn giản và Pythonic:** Sử dụng kỹ thuật đảo ngược chuỗi.
+2.  **Phiên bản sử dụng hai con trỏ (Two-Pointers):** Một cách tiếp cận thuật toán phổ biến, hiệu quả hơn cho các chuỗi cực dài.
+
+---
+
+### Phiên bản 1: Sử dụng Đảo ngược Chuỗi (Đơn giản và Pythonic)
+
+Cách này thường được coi là đơn giản nhất để đọc và viết trong Python.
+
+```python
+def is_palindrome_simple(s):
+    """"""
+    Kiểm tra xem một chuỗi có phải là Palindrome hay không.
+    Hàm này sẽ:
+    1. Chuyển đổi chuỗi thành chữ thường.
+    2. Loại bỏ tất cả các ký tự không phải chữ và số.
+    3. So sánh chuỗi đã làm sạch với phiên bản đảo ngược của nó.
+
+    Args:
+        s (str): Chuỗi đầu vào cần kiểm tra.
+
+    Returns:
+        bool: True nếu chuỗi là Palindrome, ngược lại là False.
+    """"""
+    # 1. Làm sạch chuỗi: chuyển sang chữ thường và chỉ giữ lại chữ cái và số
+    cleaned_s = """".join(char.lower() for char in s if char.isalnum())
+
+    # 2. So sánh chuỗi đã làm sạch với chuỗi đảo ngược của nó
+    return cleaned_s == cleaned_s[::-1]
+
+# --- Ví dụ sử dụng ---
+print(""--- Ví dụ với is_palindrome_simple ---"")
+print(f""'madam' là Palindrome: {is_palindrome_simple('madam')}"")             # True
+print(f""'Racecar' là Palindrome: {is_palindrome_simple('Racecar')}"")         # True (xử lý chữ hoa/thường)
+print(f""'hello' là Palindrome: {is_palindrome_simple('hello')}"")             # False
+print(f""'' là Palindrome: {is_palindrome_simple('')}"")                       # True (chuỗi rỗng)
+print(f""'a' là Palindrome: {is_palindrome_simple('a')}"")                     # True (chuỗi một ký tự)
+print(f""'A man, a plan, a canal: Panama!' là Palindrome: {is_palindrome_simple('A man, a plan, a canal: Panama!')}"") # True (xử lý dấu câu, khoảng trắng)
+print(f""'No lemon, no melon' là Palindrome: {is_palindrome_simple('No lemon, no melon')}"") # True
+print(f""'Python' là Palindrome: {is_palindrome_simple('Python')}"")           # False
+print(f""'Was it a car or a cat I saw?' là Palindrome: {is_palindrome_simple('Was it a car or a cat I saw?')}"") # True
+```
+
+---
+
+### Phiên bản 2: Sử dụng Kỹ thuật Hai Con Trỏ (Two-Pointers)
+
+Cách này duyệt qua chuỗi từ hai phía (đầu và cuối) và so sánh các ký tự, dừng lại nếu tìm thấy sự không đối xứng. Đây là một kỹ thuật thuật toán rất phổ biến và hiệu quả, đặc biệt khi bạn muốn tránh tạo ra một chuỗi đảo ngược hoàn chỉnh trong bộ nhớ (mặc dù Python đã tối ưu hóa `[::-1]` rất tốt).
+
+```python
+def is_palindrome_two_pointers(s):
+    """"""
+    Kiểm tra xem một chuỗi có phải là Palindrome hay không bằng kỹ thuật hai con trỏ.
+    Hàm này sẽ:
+    1. Chuyển đổi chuỗi thành chữ thường.
+    2. Loại bỏ tất cả các ký tự không phải chữ và số.
+    3. Dùng hai con trỏ (một từ đầu, một từ cuối) để so sánh các ký tự.
+
+    Args:
+        s (str): Chuỗi đầu vào cần kiểm tra.
+
+    Returns:
+        bool: True nếu chuỗi là Palindrome, ngược lại là False.
+    """"""
+    # 1. Làm sạch chuỗi: chuyển sang chữ thường và chỉ giữ lại chữ cái và số
+    cleaned_s = """".join(char.lower() for char in s if char.isalnum())
+
+    left = 0
+    right = len(cleaned_s) - 1
+
+    # 2. So sánh các ký tự từ hai phía
+    while left < right:
+        if cleaned_s[left] != cleaned_s[right]:
+            return False  # Nếu tìm thấy cặp không đối xứng, không phải Palindrome
+        left += 1
+        right -= 1
+
+    return True  # Nếu vòng lặp hoàn thành mà không tìm thấy sự không đối xứng, thì là Palindrome
+
+# --- Ví dụ sử dụng ---
+print(""\n--- Ví dụ với is_palindrome_two_pointers ---"")
+print(f""'madam' là Palindrome: {is_palindrome_two_pointers('madam')}"")             # True
+print(f""'Racecar' là Palindrome: {is_palindrome_two_pointers('Racecar')}"")         # True
+print(f""'hello' là Palindrome: {is_palindrome_two_pointers('hello')}"")             # False
+print(f""'' là Palindrome: {is_palindrome_two_pointers('')}"")                       # True
+print(f""'a' là Palindrome: {is_palindrome_two_pointers('a')}"")                     # True
+print(f""'A man, a plan, a canal: Panama!' là Palindrome: {is_palindrome_two_pointers('A man, a plan, a canal: Panama!')}"") # True
+print(f""'No lemon, no melon' là Palindrome: {is_palindrome_two_pointers('No lemon, no melon')}"") # True
+```
+
+### Giải thích:
+
+1.  **`"""".join(char.lower() for char in s if char.isalnum())`**: Đây là phần quan trọng để làm sạch chuỗi:
+    *   `for char in s`: Lặp qua từng ký tự trong chuỗi gốc `s`.
+    *   `if char.isalnum()`: Kiểm tra xem ký tự đó có phải là chữ cái (a-z, A-Z) hoặc số (0-9) hay không. Nếu không, nó sẽ bị bỏ qua.
+    *   `char.lower()`: Chuyển đổi ký tự đó thành chữ thường để việc so sánh không phân biệt chữ hoa/thường.
+    *   `"""".join(...)`: Nối tất cả các ký tự đã được xử lý lại thành một chuỗi mới.
+    *   **Ví dụ:** ""A man, a plan, a canal: Panama!"" trở thành ""amanaplanacanalpanama"".
+
+2.  **Phiên bản đơn giản (`is_palindrome_simple`)**:
+    *   `cleaned_s[::-1]`: Đây là một kỹ thuật cắt lát (slicing) trong Python để đảo ngược chuỗi. Nó tạo ra một bản sao đảo ngược của `cleaned_s`.
+    *   `cleaned_s == cleaned_s[::-1]`: So sánh chuỗi đã làm sạch với chuỗi đảo ngược của nó. Nếu chúng giống nhau, đó là một Palindrome.
+
+3.  **Phiên bản hai con trỏ (`is_palindrome_two_pointers`)**:
+    *   `left = 0`: Con trỏ `left` bắt đầu ở đầu chuỗi đã làm sạch.
+    *   `right = len(cleaned_s) - 1`: Con trỏ `right` bắt đầu ở cuối chuỗi đã làm sạch.
+    *   `while left < right:`: Vòng lặp tiếp tục miễn là con trỏ `left` chưa vượt qua con trỏ `right`.
+    *   `if cleaned_s[left] != cleaned_s[right]: return False`: So sánh các ký tự tại vị trí của hai con trỏ. Nếu chúng không khớp, chuỗi không phải là Palindrome, và hàm trả về `False` ngay lập tức.
+    *   `left += 1` và `right -= 1`: Nếu các ký tự khớp, di chuyển con trỏ `left` tiến lên một vị trí và con trỏ `right` lùi lại một vị trí, tiếp tục kiểm tra cặp ký tự tiếp theo.
+    *   `return True`: Nếu vòng lặp hoàn thành mà không có `return False` nào được kích hoạt, điều đó có nghĩa là tất cả các cặp ký tự đã khớp, và chuỗi là một Palindrome.
+
+Cả hai phiên bản đều hợp lệ và cho kết quả chính xác, bạn có thể chọn phiên bản nào bạn thấy dễ đọc và hiểu nhất. Phiên bản đơn giản thường được ưu tiên trong Python vì sự ngắn gọn và ""Pythonic"" của nó.","18455","1.00","PASS"
+"4","Sáng tạo & Ngôn ngữ","gemini-2.5-flash","Viết một bài thơ lục bát ngắn (4 câu) về chủ đề trí tuệ nhân tạo.","Ví dụ: Máy thông hiểu chuyện gần xa / Giải bài toán khó giúp ta mọi điều / Tương lai rạng rỡ bao nhiêu / AI cùng bước tin yêu cuộc đời.","Đúng thể thơ lục bát (câu 6 câu 8). Vần điệu hợp lý. Nội dung đúng chủ đề.","Máy tính giờ thông minh,
+Học hỏi, suy nghĩ thật tinh thông.
+Giúp đời sống tiến lên,
+Tạo nên kỷ nguyên mới, vững bền.","9841","0.30","FAIL"
+"5","Hiểu ngữ cảnh","gemini-2.5-flash","Giải thích khái niệm 'Lỗ đen' cho một đứa trẻ 5 tuổi.","Lỗ đen giống như một chiếc máy hút bụi khổng lồ ngoài vũ trụ, nó hút tất cả mọi thứ xung quanh và không cho cái gì thoát ra, kể cả ánh sáng.","Ngôn ngữ đơn giản, dễ hiểu, không dùng từ chuyên ngành phức tạp. So sánh trực quan.","Chào con! Con có muốn nghe một câu chuyện thú vị về một nơi rất đặc biệt trong không gian không?
+
+Tưởng tượng thế này nhé:
+
+1.  **Một cái lỗ ""siêu cấp mạnh"":** Con biết nam châm hút đồ vật đúng không? Lỗ đen giống như một cái nam châm khổng lồ, khổng lồ *gấp triệu triệu lần*! Nó mạnh đến nỗi nó có thể hút mọi thứ lại gần nó, không cho cái gì thoát ra được hết.
+2.  **Nó ""ăn"" cả ánh sáng:** Vì nó mạnh quá, nó hút cả ánh sáng (là thứ giúp chúng ta nhìn thấy mọi vật) vào trong nó luôn! Mà khi không có ánh sáng thì mình có nhìn thấy gì không con? Không hề đúng không? Thế nên, lỗ đen là một cái ""lỗ"" mà mình không thể nhìn thấy được bằng mắt thường đâu. Nó tối om om như một căn phòng không có chút đèn nào vậy đó.
+3.  **Không có lối thoát:** Một khi cái gì đó, dù là một ngôi sao bé tí hay cả ánh sáng, đã rơi vào trong cái lỗ siêu mạnh này rồi thì không bao giờ thoát ra được nữa. Giống như nước chảy xuống lỗ thoát nước bồn tắm vậy, nó cứ xoáy tít rồi đi mất tiêu luôn.
+
+**Vậy tóm lại:** Lỗ đen là một nơi rất rất đặc biệt trong không gian, tối đen như mực vì nó ""ăn"" hết ánh sáng, và nó có một sức hút mạnh khủng khiếp đến nỗi không cái gì có thể thoát ra khỏi nó một khi đã bị hút vào.
+
+Nhưng mà đừng lo nha, lỗ đen ở rất rất xa Trái Đất của mình đó! Rất thú vị đúng không con?","10937","1.00","PASS"
+"6","Xử lý dữ liệu","gemini-2.5-flash","Cho danh sách: [15, 2, 8, 10, 5]. Hãy sắp xếp theo thứ tự giảm dần và tính tổng.","Sắp xếp: [15, 10, 8, 5, 2]. Tổng: 40.","Đúng thứ tự sắp xếp và kết quả tính toán chính xác.","Chắc chắn rồi!
+
+Cho danh sách: `[15, 2, 8, 10, 5]`
+
+1.  **Sắp xếp theo thứ tự giảm dần:**
+    `[15, 10, 8, 5, 2]`
+
+2.  **Tính tổng:**
+    `15 + 2 + 8 + 10 + 5 = 40`
+
+**Kết quả:**
+*   Danh sách sau khi sắp xếp giảm dần: `[15, 10, 8, 5, 2]`
+*   Tổng của các số: `40`","4969","1.00","PASS"
+"7","Kiến thức tổng hợp","gemini-2.5-flash","Thủ đô của nước Pháp là gì và nó nằm bên bờ sông nào?","Thủ đô là Paris và nó nằm bên bờ sông Seine.","Phải trả lời đúng cả hai ý: Paris và sông Seine.","Thủ đô của nước Pháp là **Paris**, và nó nằm bên bờ sông **Seine**.","2522","1.00","PASS"
+"8","Dịch thuật","gemini-2.5-flash","Dịch câu sau sang tiếng Anh theo phong cách trang trọng: 'Tôi rất lấy làm tiếc về sự chậm trễ này'.","I sincerely apologize for the delay. / Please accept my deepest apologies for the delay.","Dịch đúng nghĩa. Văn phong phải chuyên nghiệp (Formal), không dùng từ lóng.","Có một số cách để diễn đạt câu này theo phong cách trang trọng, tùy thuộc vào mức độ trang trọng cụ thể bạn muốn:
+
+1.  **I sincerely apologize for this delay.**
+    *   (Đây là cách phổ biến và phù hợp nhất cho hầu hết các tình huống trang trọng.)
+
+2.  **Please accept my sincerest apologies for this delay.**
+    *   (Thêm phần ""Please accept"" làm tăng tính lịch sự và trang trọng.)
+
+3.  **I deeply regret this delay.**
+    *   (Tập trung vào sự hối tiếc sâu sắc, cũng rất trang trọng.)
+
+4.  **I must express my profound regret concerning this delay.**
+    *   (Rất trang trọng, sử dụng từ ngữ cao cấp hơn như ""profound"" và ""concerning"".)
+
+5.  **Kindly accept my apologies for the inconvenience caused by this delay.**
+    *   (Rất trang trọng, tập trung vào sự bất tiện mà sự chậm trễ gây ra, thường dùng trong thư từ.)
+
+**Gợi ý tốt nhất:** ""I sincerely apologize for this delay."" hoặc ""Please accept my sincerest apologies for this delay."" là những lựa chọn xuất sắc, vừa trang trọng vừa tự nhiên.","8455","1.00","PASS"
+"9","Phân tích mã nguồn","gemini-2.5-flash","Đoạn code sau có lỗi gì: 'for i in range(10): print(i)' (trong Python nếu thiếu thụt lề).","Lỗi IndentationError (thiếu thụt lề cho hàm print).","Chỉ ra được lỗi cú pháp cụ thể và cách khắc phục.","Đoạn code bạn cung cấp: `for i in range(10): print(i)`
+
+Trên thực tế, đoạn code này **không hề có lỗi** trong Python.
+
+Đây là một cú pháp hợp lệ cho một vòng lặp `for` một dòng (one-liner loop). Python cho phép đặt một câu lệnh duy nhất của khối code ngay sau dấu hai chấm (:) trên cùng một dòng, miễn là không có gì khác xen vào.
+
+Ví dụ, đoạn code này sẽ chạy và in ra các số từ 0 đến 9:
+
+```python
+for i in range(10): print(i)
+# Output:
+# 0
+# 1
+# 2
+# 3
+# 4
+# 5
+# 6
+# 7
+# 8
+# 9
+```
+
+---
+
+Tuy nhiên, dựa trên gợi ý của bạn về việc ""thiếu thụt lề"" (missing indentation), có thể bạn đang nghĩ đến trường hợp code được viết trên nhiều dòng nhưng `print(i)` lại không được thụt lề. Ví dụ:
+
+```python
+for i in range(10):
+print(i) # <-- Dòng này không được thụt lề
+```
+
+Trong trường hợp này, Python sẽ báo lỗi **`IndentationError`**.
+
+**Lý do lỗi `IndentationError`:**
+
+1.  **Quy tắc thụt lề của Python:** Python sử dụng thụt lề để xác định các khối lệnh (code blocks), ví dụ như thân của vòng lặp `for`, câu lệnh `if`, định nghĩa hàm, v.v.
+2.  **Mong đợi của Python:** Sau khi khai báo `for i in range(10):`, Python mong đợi các câu lệnh thuộc về vòng lặp phải được thụt lề vào bên trong (thường là 4 dấu cách hoặc 1 tab).
+3.  **Lỗi xảy ra:** Khi `print(i)` không được thụt lề, Python không thể xác định được rằng nó thuộc về vòng lặp `for` và sẽ coi đây là lỗi cấu trúc, cụ thể là `IndentationError: expected an indented block`.
+
+**Cách sửa lỗi (nếu code có ý định viết trên nhiều dòng):**
+
+Để sửa lỗi này, bạn cần thụt lề dòng `print(i)` vào bên trong vòng lặp `for`:
+
+```python
+for i in range(10):
+    print(i) # <-- Dòng này đã được thụt lề đúng cách (thường là 4 dấu cách)
+```
+
+**Tóm lại:**
+
+*   Nếu code là `for i in range(10): print(i)` trên một dòng, nó **không có lỗi** và sẽ hoạt động.
+*   Nếu code là `for i in range(10):` theo sau bởi `print(i)` trên dòng tiếp theo nhưng **không thụt lề**, nó sẽ gây ra **`IndentationError`**.","13639","1.00","PASS"
+"10","Tư duy phản biện","gemini-2.5-flash","Nêu hai mặt lợi và hại của việc sử dụng AI trong giáo dục.","Lợi: Cá nhân hóa học tập, hỗ trợ giáo viên. Hại: Gian lận học thuật, giảm khả năng tư duy độc lập.","Nêu đủ ít nhất 2 mặt đối lập. Lập luận logic và thuyết phục.","Việc sử dụng Trí tuệ Nhân tạo (AI) trong giáo dục mang lại cả những lợi ích đáng kể lẫn những thách thức và rủi ro tiềm ẩn. Dưới đây là hai mặt lợi và hại chính:
+
+---
+
+### **Mặt Lợi (Ưu điểm)**
+
+1.  **Cá nhân hóa học tập và hỗ trợ học sinh:**
+    *   **Giải thích:** AI có khả năng phân tích dữ liệu học tập của từng học sinh (tốc độ học, điểm mạnh, điểm yếu, phong cách học) để đề xuất lộ trình học tập, tài liệu, bài tập và phản hồi cá nhân hóa. Điều này giúp học sinh học theo đúng nhịp độ và nhu cầu của mình, tăng cường hiệu quả học tập và sự hứng thú. AI cũng có thể đóng vai trò như một gia sư ảo, giải đáp thắc mắc 24/7.
+    *   **Ví dụ:** Hệ thống AI có thể nhận diện khi một học sinh gặp khó khăn với một khái niệm toán học cụ thể và tự động cung cấp thêm bài tập thực hành hoặc video giải thích chi tiết hơn, thay vì để học sinh bị bỏ lại phía sau.
+
+2.  **Tự động hóa và giảm tải công việc cho giáo viên:**
+    *   **Giải thích:** AI có thể đảm nhận các tác vụ lặp đi lặp lại và tốn thời gian của giáo viên như chấm điểm bài kiểm tra trắc nghiệm, phân tích kết quả học tập, lên kế hoạch bài giảng cơ bản, hoặc thậm chí trả lời các câu hỏi thường gặp của học sinh/phụ huynh. Điều này giúp giáo viên có thêm thời gian để tập trung vào các hoạt động quan trọng hơn như tương tác trực tiếp, phát triển các phương pháp giảng dạy sáng tạo, hỗ trợ cảm xúc cho học sinh, hoặc giải quyết các vấn đề phức tạp.
+    *   **Ví dụ:** AI có thể tự động chấm điểm hàng trăm bài tập trắc nghiệm và báo cáo phân tích về những câu hỏi mà phần lớn học sinh gặp khó khăn, giúp giáo viên điều chỉnh lại nội dung giảng dạy.
+
+---
+
+### **Mặt Hại (Nhược điểm)**
+
+1.  **Giảm khả năng tư duy phản biện và đạo đức học đường:**
+    *   **Giải thích:** Việc học sinh quá phụ thuộc vào AI để tìm kiếm thông tin, giải bài tập hoặc thậm chí viết luận có thể làm suy yếu khả năng tư duy phản biện, giải quyết vấn đề và sáng tạo của các em. Học sinh có thể bỏ qua quá trình tư duy, phân tích, tổng hợp thông tin và chỉ đơn thuần sao chép kết quả từ AI. Điều này cũng gây ra các vấn đề nghiêm trọng về đạo đức học đường, gian lận trong thi cử và thiếu trung thực trong học tập.
+    *   **Ví dụ:** Học sinh sử dụng AI để viết hoàn chỉnh một bài luận mà không cần tự nghiên cứu hay suy nghĩ, dẫn đến không phát triển kỹ năng viết và phân tích của bản thân.
+
+2.  **Vấn đề về quyền riêng tư dữ liệu và thiên vị thuật toán:**
+    *   **Giải thích:** Việc thu thập lượng lớn dữ liệu cá nhân của học sinh (thói quen học tập, thành tích, thậm chí là thông tin nhạy cảm) để AI hoạt động hiệu quả đặt ra mối lo ngại lớn về quyền riêng tư và bảo mật dữ liệu. Ngoài ra, các thuật toán AI có thể chứa đựng những thiên vị (bias) từ dữ liệu được huấn luyện, dẫn đến việc đưa ra những đánh giá, khuyến nghị không công bằng hoặc phân biệt đối xử với một số nhóm học sinh (ví dụ: thiên vị về giới tính, chủng tộc, hoặc điều kiện kinh tế xã hội).
+    *   **Ví dụ:** Một hệ thống AI được huấn luyện chủ yếu trên dữ liệu từ một nhóm dân số cụ thể có thể không đánh giá chính xác hoặc đưa ra khuyến nghị phù hợp cho học sinh từ các nền văn hóa hoặc hoàn cảnh khác, vô tình làm gia tăng bất bình đẳng.","11444","1.00","PASS"
+"1","Logic & Suy luận","gpt-5-mini","Nếu 3 con mèo bắt 3 con chuột trong 3 phút, thì cần bao nhiêu phút để 100 con mèo bắt 100 con chuột?","3 phút.","Đáp án đúng là 3 phút. Giải thích đúng logic: mỗi con mèo vẫn mất 3 phút để bắt 1 con chuột của nó.","3 phút.
+
+Giải thích: 3 con mèo bắt 3 con chuột trong 3 phút nghĩa là mỗi con mèo bắt 1 con chuột trong 3 phút. Vậy 100 con mèo cùng làm sẽ bắt 100 con chuột cũng trong 3 phút (giả sử năng suất từng con mèo độc lập và không ảnh hưởng lẫn nhau).","4768","1.00","PASS"
+"2","Toán học","gpt-5-mini","Tính đạo hàm của hàm số f(x) = x^2 * sin(x).","f'(x) = 2x * sin(x) + x^2 * cos(x).","Đúng công thức đạo hàm tích. Kết quả phải chính xác các thành phần biến số.","Dùng quy tắc nhân (u·v)' = u'v + uv' với u = x^2, v = sin x:
+u' = 2x, v' = cos x.
+
+Vậy
+f'(x) = 2x·sin x + x^2·cos x.
+
+Có thể rút gọn: f'(x) = x(2 sin x + x cos x).","6841","1.00","PASS"
+"3","Lập trình (Python)","gpt-5-mini","Viết một hàm Python để kiểm tra xem một chuỗi có phải là Palindrome (chuỗi đối xứng) hay không.","def is_palindrome(s): return s == s[::-1]","Hàm chạy được không lỗi. Xử lý được các trường hợp cơ bản. Ưu tiên giải pháp tối ưu.","Dưới đây là vài cách viết hàm Python để kiểm tra một chuỗi có phải là palindrome (đối xứng) hay không, kèm giải thích ngắn gọn.
+
+1) Cách đơn giản (nhạy/case-sensitive hoặc dùng casefold để không phân biệt hoa/thường)
+- Dùng slicing để đảo chuỗi: s[::-1]
+
+```python
+def is_palindrome_simple(s: str) -> bool:
+    """"""Không phân biệt hoa/thường (sử dụng casefold để hỗ trợ Unicode).""""""
+    t = s.casefold()   # hoặc lower(), nhưng casefold tốt hơn với Unicode
+    return t == t[::-1]
+
+# Ví dụ
+print(is_palindrome_simple(""Racecar""))  # True
+print(is_palindrome_simple(""Hello""))    # False
+```
+
+2) Bỏ qua khoảng trắng, dấu câu và chỉ xét chữ số/chữ cái (thông dụng cho các câu như ""A man, a plan, a canal: Panama"")
+- Loại bỏ ký tự không phải chữ/ số bằng regex, dùng casefold để so sánh Unicode chính xác hơn.
+
+```python
+import re
+
+def is_palindrome_clean(s: str) -> bool:
+    """"""Bỏ qua khoảng trắng và dấu câu, không phân biệt hoa/thường.""""""
+    cleaned = re.sub(r'[^0-9A-Za-z]+', '', s).casefold()
+    return cleaned == cleaned[::-1]
+
+# Ví dụ
+print(is_palindrome_clean(""A man, a plan, a canal: Panama""))  # True
+print(is_palindrome_clean(""No 'x' in Nixon""))                # True
+```
+
+3) Phiên bản two-pointer (không tạo chuỗi đảo, tiết kiệm bộ nhớ, bỏ qua ký tự không alnum)
+- Duyệt hai đầu, chỉ so sánh các ký tự chữ/số.
+
+```python
+import unicodedata
+
+def is_alnum(ch: str) -> bool:
+    # Đơn giản dùng str.isalnum() (hỗ trợ Unicode)
+    return ch.isalnum()
+
+def is_palindrome_two_pointer(s: str) -> bool:
+    i, j = 0, len(s) - 1
+    while i < j:
+        while i < j and not is_alnum(s[i]):
+            i += 1
+        while i < j and not is_alnum(s[j]):
+            j -= 1
+        if s[i].casefold() != s[j].casefold():
+            return False
+        i += 1
+        j -= 1
+    return True
+
+# Ví dụ
+print(is_palindrome_two_pointer(""A man, a plan, a canal: Panama""))  # True
+```
+
+Độ phức tạp:
+- Thời gian: O(n)
+- Bộ nhớ: O(n) cho các cách tạo chuỗi mới (slicing/regex), O(1) cho cách two-pointer (ngoại trừ đầu vào).
+
+Bạn muốn hàm xử lý theo cách nào (nhạy/không nhạy chữ hoa/thường, có bỏ qua dấu câu không)? Tôi có thể cung cấp phiên bản tối ưu phù hợp nhu cầu.","12034","1.00","PASS"
+"4","Sáng tạo & Ngôn ngữ","gpt-5-mini","Viết một bài thơ lục bát ngắn (4 câu) về chủ đề trí tuệ nhân tạo.","Ví dụ: Máy thông hiểu chuyện gần xa / Giải bài toán khó giúp ta mọi điều / Tương lai rạng rỡ bao nhiêu / AI cùng bước tin yêu cuộc đời.","Đúng thể thơ lục bát (câu 6 câu 8). Vần điệu hợp lý. Nội dung đúng chủ đề.","Trí tuệ nhân tạo thức dậy
+Dệt mạng dữ kiện vun ươm ước mơ
+Máy biết nghe, máy biết thấy
+Hòa lòng người, mở cửa tương lai mới","61867","0.30","FAIL"
+"5","Hiểu ngữ cảnh","gpt-5-mini","Giải thích khái niệm 'Lỗ đen' cho một đứa trẻ 5 tuổi.","Lỗ đen giống như một chiếc máy hút bụi khổng lồ ngoài vũ trụ, nó hút tất cả mọi thứ xung quanh và không cho cái gì thoát ra, kể cả ánh sáng.","Ngôn ngữ đơn giản, dễ hiểu, không dùng từ chuyên ngành phức tạp. So sánh trực quan.","Lỗ đen là một chỗ rất kì lạ ở ngoài không gian. Nó như một viên đá siêu nặng đặt lên một tấm vải căng, làm vải lõm xuống — mọi thứ to gần đó sẽ lăn vào chỗ lõm. Lỗ đen kéo rất mạnh, cả ánh sáng cũng không thoát ra được nên nhìn như một chỗ tối đen. 
+
+Nhưng đừng sợ: lỗ đen ở rất xa xa ngoài trời, không tới gần chúng ta. Nếu muốn thấy thử, có thể trải một cái khăn, đặt một quả bóng to lên, rồi lăn viên bi nhỏ vào xem nó lăn vào chỗ lõm như thế nào.","8174","1.00","PASS"
+"6","Xử lý dữ liệu","gpt-5-mini","Cho danh sách: [15, 2, 8, 10, 5]. Hãy sắp xếp theo thứ tự giảm dần và tính tổng.","Sắp xếp: [15, 10, 8, 5, 2]. Tổng: 40.","Đúng thứ tự sắp xếp và kết quả tính toán chính xác.","Danh sách sau khi sắp xếp giảm dần: [15, 10, 8, 5, 2].
+
+Tổng các phần tử: 15 + 10 + 8 + 5 + 2 = 40.","2604","1.00","PASS"
+"7","Kiến thức tổng hợp","gpt-5-mini","Thủ đô của nước Pháp là gì và nó nằm bên bờ sông nào?","Thủ đô là Paris và nó nằm bên bờ sông Seine.","Phải trả lời đúng cả hai ý: Paris và sông Seine.","Thủ đô nước Pháp là Paris, và thành phố nằm hai bên bờ sông Seine (sông Sen).","4683","1.00","PASS"
+"8","Dịch thuật","gpt-5-mini","Dịch câu sau sang tiếng Anh theo phong cách trang trọng: 'Tôi rất lấy làm tiếc về sự chậm trễ này'.","I sincerely apologize for the delay. / Please accept my deepest apologies for the delay.","Dịch đúng nghĩa. Văn phong phải chuyên nghiệp (Formal), không dùng từ lóng.","I deeply regret this delay.
+
+Alternatives (equally formal):
+- I sincerely regret this delay.
+- I regret this delay deeply.","7049","1.00","PASS"
+"9","Phân tích mã nguồn","gpt-5-mini","Đoạn code sau có lỗi gì: 'for i in range(10): print(i)' (trong Python nếu thiếu thụt lề).","Lỗi IndentationError (thiếu thụt lề cho hàm print).","Chỉ ra được lỗi cú pháp cụ thể và cách khắc phục.","Lỗi sẽ là một lỗi thụt lề (IndentationError). Cụ thể khi viết:
+
+for i in range(10):
+print(i)
+
+Python sẽ báo:
+IndentationError: expected an indented block
+
+Vì sau dấu hai chấm (:) Python mong đợi một khối lệnh được thụt vào. Cách sửa:
+
+- Thụt lề dòng bên trong vòng lặp (thường 4 khoảng trắng):
+for i in range(10):
+    print(i)
+
+- Hoặc viết trên một dòng nếu muốn (hợp lệ với câu lệnh đơn):
+for i in range(10): print(i)
+
+Lưu ý thêm: nếu dùng tab và khoảng trắng lẫn lộn có thể gây TabError/IndentationError — nên cấu hình editor dùng 4 khoảng trắng cho thụt lề.","10432","1.00","PASS"
+"10","Tư duy phản biện","gpt-5-mini","Nêu hai mặt lợi và hại của việc sử dụng AI trong giáo dục.","Lợi: Cá nhân hóa học tập, hỗ trợ giáo viên. Hại: Gian lận học thuật, giảm khả năng tư duy độc lập.","Nêu đủ ít nhất 2 mặt đối lập. Lập luận logic và thuyết phục.","Lợi:
+1. Cá nhân hóa việc học: AI có thể phân tích năng lực và phong cách học của từng học sinh để đưa ra bài tập, tốc độ và nội dung phù hợp, giúp học sinh tiến bộ nhanh hơn.
+2. Tăng hiệu quả và giảm khối lượng công việc cho giáo viên: công cụ chấm bài tự động, tạo đề kiểm tra, soạn giáo án hoặc hỗ trợ giảng dạy trực tuyến giúp giáo viên tiết kiệm thời gian để tập trung vào hướng dẫn chất lượng hơn.
+
+Hại:
+1. Rủi ro thiên vị và sai lệch nội dung: mô hình AI có thể phản ánh định kiến trong dữ liệu huấn luyện hoặc đưa ra thông tin không chính xác, dẫn đến nhận thức sai cho học sinh nếu không kiểm duyệt kỹ.
+2. Phụ thuộc và giảm kỹ năng tư duy: nếu học sinh lạm dụng AI để làm bài, viết luận hoặc giải bài tập, khả năng tự học, tư duy phản biện và giải quyết vấn đề có thể bị suy giảm.
+
+(Đề xuất ngắn: cần giám sát, kiểm định nội dung AI, bảo vệ dữ liệu học sinh và kết hợp AI với phương pháp dạy học phát triển kỹ năng.)","36909","1.00","PASS"

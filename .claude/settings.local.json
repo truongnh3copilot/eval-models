@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(java -version)",
+      "Bash(where java *)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Common Files/Oracle/Java/javapath\" mvn clean package -q)",
+      "Read(//c/Program Files/Java/**)",
+      "Read(//c/Program Files/**)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-21\" mvn clean package)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-21\" mvn clean package -o)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-21\" mvn clean package --settings /tmp/settings-central.xml)",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-21\" mvn clean package --settings \"C:/Users/Truon/settings-central.xml\")",
+      "Bash(JAVA_HOME=\"C:/Program Files/Java/jdk-21\" java *)"
+    ]
+  }
+}

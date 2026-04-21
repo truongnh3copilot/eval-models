@@ -1,0 +1,10 @@
+com\modelcomp\config\AppConfig.class
+com\modelcomp\util\HttpUtil.class
+com\modelcomp\model\TestCase.class
+com\modelcomp\Main.class
+com\modelcomp\model\TestResult.class
+com\modelcomp\service\ReportService.class
+com\modelcomp\service\EvaluatorService.class
+com\modelcomp\service\ModelCallerService.class
+com\modelcomp\model\ModelConfig.class
+com\modelcomp\service\CsvService.class

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Đánh Giá So Sánh Model</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1"></script>
+    <style>
+        .card { background: white; border-radius: 0.75rem; border: 1px solid #e5e7eb; }
+        .winner-card { background: linear-gradient(135deg, #f0fdf4, #dcfce7); border: 1px solid #86efac; }
+        .chart-container { height: 400px; position: relative; }
+        .model-tag { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+        .status-pass { background: #dcfce7; color: #15803d; }
+        .status-fail { background: #fee2e2; color: #dc2626; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<div class="max-w-7xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="mb-8 border-b pb-6 flex justify-between items-end">
+        <div>
+            <h1 class="text-3xl font-bold text-gray-900">Báo Cáo Đánh Giá So Sánh Model</h1>
+            <p class="text-gray-600 mt-2">Phân tích đối chiếu câu trả lời và hiệu suất giữa các mô hình AI trên cùng tập dữ liệu.</p>
+        </div>
+        <div class="text-right text-sm text-gray-500">
+            Cập nhật:22/04/2026    </div>
+</header>
+
+<!-- Metrics Summary Cards -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+    <div class="card p-5 winner-card">
+        <h3 class="text-xs font-bold text-green-700 uppercase tracking-wider flex items-center">
+            <span class="mr-2">🏆</span> Model Chiến Thắng
+        </h3>
+        <p class="text-3xl font-extrabold text-green-700 mt-1">gemini-2.5-flash    </p>
+    <p class="text-xs text-green-600 mt-1 italic">Dựa trên điểm số Accuracy cao nhất</p>
+</div>
+<div class="card p-5 border-l-4 border-blue-500">
+    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Độ chính xác trung bình</h3>
+    <p class="text-2xl font-bold text-blue-600 mt-1">93.0%    </p>
+    <p class="text-xs text-gray-400 mt-1">Toàn bộ tập test</p>
+</div>
+<div class="card p-5 border-l-4 border-orange-500">
+    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Latency thấp nhất</h3>
+    <p class="text-2xl font-bold text-orange-500 mt-1">9145ms</p>
+<p class="text-xs text-gray-400 mt-1">Ghi nhận bởigemini-2.5-flash    </p>
+</div>
+<div class="card p-5 border-l-4 border-gray-500 text-gray-600">
+    <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider">Số lượng Test Case</h3>
+    <p class="text-2xl font-bold text-gray-900 mt-1">10        </p>
+        <p class="text-xs text-gray-400 mt-1">Đã hoàn thành 100%</p>
+    </div>
+</div>
+
+<!-- Scatter Chart -->
+<div class="grid grid-cols-1 gap-8 mb-12">
+    <div class="card p-6 shadow-md">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h3 class="text-lg font-bold text-gray-800">Biểu đồ Tương Quan: Accuracy vs. Latency</h3>
+                <p class="text-sm text-gray-500 mt-1">Model nằm ở góc trên cùng bên trái là mục tiêu tối ưu.</p>
+            </div>
+        </div>
+        <div class="chart-container">
+            <canvas id="scatterChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Comparison Table -->
+<div class="card overflow-hidden shadow-sm">
+    <div class="p-6 border-b border-gray-100 flex justify-between items-center bg-white">
+        <h3 class="text-lg font-bold text-gray-800">So Sánh Chi Tiết Giữa Các Model</h3>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-800 text-white">
+                    <th class="px-6 py-4 text-xs font-bold uppercase w-32">Model</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase">Phản hồi của Model</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-center w-24 border-l border-gray-700">Score</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-center w-24 border-l border-gray-700">Time</th>
+                    <th class="px-6 py-4 text-xs font-bold uppercase text-center w-24 border-l border-gray-700">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-sm">
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #001</span>
+                <span class="font-bold text-gray-900 text-base">"Nếu 3 con mèo bắt 3 con chuột trong 3 phút, thì cần bao nhiêu phút để 100 con mèo bắt 100 con chuột?"</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: 3 phút.</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Đây là một câu đố kinh điển!
+
+Nếu 3 con mèo bắt 3 con chuột trong 3 phút, điều đó có nghĩa là:
+*   Mỗi con mèo mất 3 phút để bắt 1 con chuột. (Vì chúng làm việc song song, mỗi con mèo bắt 1 con chuột ...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">5382ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">3 phút.
+
+Giải thích: 3 con mèo bắt 3 con chuột trong 3 phút nghĩa là mỗi con mèo bắt 1 con chuột trong 3 phút. Vậy 100 con mèo cùng làm sẽ bắt 100 con chuột cũng trong 3 phút (giả sử năng suất từng co...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">4768ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #002</span>
+                <span class="font-bold text-gray-900 text-base">"Tính đạo hàm của hàm số f(x) = x^2 * sin(x)."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: f&#39;(x) = 2x * sin(x) + x^2 * cos(x).</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Để tính đạo hàm của hàm số $f(x) = x^2 \sin(x)$, chúng ta sẽ sử dụng quy tắc tích (product rule).
+
+Quy tắc tích phát biểu rằng nếu $f(x) = u(x)v(x)$, thì $f&#39;(x) = u&#39;(x)v(x) + u(x)v&#39;(x)$.
+
+Trong trường...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">5809ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Dùng quy tắc nhân (u·v)&#39; = u&#39;v + uv&#39; với u = x^2, v = sin x:
+u&#39; = 2x, v&#39; = cos x.
+
+Vậy
+f&#39;(x) = 2x·sin x + x^2·cos x.
+
+Có thể rút gọn: f&#39;(x) = x(2 sin x + x cos x).</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">6841ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #003</span>
+                <span class="font-bold text-gray-900 text-base">"Viết một hàm Python để kiểm tra xem một chuỗi có phải là Palindrome (chuỗi đối xứng) hay không."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: def is_palindrome(s): return s == s[::-1]</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Tuyệt vời! Dưới đây là một hàm Python để kiểm tra xem một chuỗi có phải là Palindrome hay không, bao gồm cả việc xử lý các trường hợp phổ biến như chữ hoa/thường và dấu câu/khoảng trắng.
+
+### Định ngh...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">18455ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Dưới đây là vài cách viết hàm Python để kiểm tra một chuỗi có phải là palindrome (đối xứng) hay không, kèm giải thích ngắn gọn.
+
+1) Cách đơn giản (nhạy/case-sensitive hoặc dùng casefold để không phân ...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">12034ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #004</span>
+                <span class="font-bold text-gray-900 text-base">"Viết một bài thơ lục bát ngắn (4 câu) về chủ đề trí tuệ nhân tạo."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: Ví dụ: Máy thông hiểu chuyện gần xa / Giải bài toán khó giúp ta mọi điều / Tương lai rạng rỡ bao nhi...</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Máy tính giờ thông minh,
+Học hỏi, suy nghĩ thật tinh thông.
+Giúp đời sống tiến lên,
+Tạo nên kỷ nguyên mới, vững bền.</td>
+    <td class="px-6 py-4 text-center font-bold text-red-600 bg-white border-l">0.30</td>
+    <td class="px-6 py-4 text-center bg-white border-l">9841ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-fail">FAIL</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Trí tuệ nhân tạo thức dậy
+Dệt mạng dữ kiện vun ươm ước mơ
+Máy biết nghe, máy biết thấy
+Hòa lòng người, mở cửa tương lai mới</td>
+    <td class="px-6 py-4 text-center font-bold text-red-600 bg-white border-l">0.30</td>
+    <td class="px-6 py-4 text-center bg-white border-l">61867ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-fail">FAIL</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #005</span>
+                <span class="font-bold text-gray-900 text-base">"Giải thích khái niệm &#39;Lỗ đen&#39; cho một đứa trẻ 5 tuổi."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: Lỗ đen giống như một chiếc máy hút bụi khổng lồ ngoài vũ trụ, nó hút tất cả mọi thứ xung quanh và kh...</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Chào con! Con có muốn nghe một câu chuyện thú vị về một nơi rất đặc biệt trong không gian không?
+
+Tưởng tượng thế này nhé:
+
+1.  **Một cái lỗ &quot;siêu cấp mạnh&quot;:** Con biết nam châm hút đồ vật đúng không?...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">10937ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Lỗ đen là một chỗ rất kì lạ ở ngoài không gian. Nó như một viên đá siêu nặng đặt lên một tấm vải căng, làm vải lõm xuống — mọi thứ to gần đó sẽ lăn vào chỗ lõm. Lỗ đen kéo rất mạnh, cả ánh sáng cũng k...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">8174ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #006</span>
+                <span class="font-bold text-gray-900 text-base">"Cho danh sách: [15, 2, 8, 10, 5]. Hãy sắp xếp theo thứ tự giảm dần và tính tổng."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: Sắp xếp: [15, 10, 8, 5, 2]. Tổng: 40.</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Chắc chắn rồi!
+
+Cho danh sách: `[15, 2, 8, 10, 5]`
+
+1.  **Sắp xếp theo thứ tự giảm dần:**
+    `[15, 10, 8, 5, 2]`
+
+2.  **Tính tổng:**
+    `15 + 2 + 8 + 10 + 5 = 40`
+
+**Kết quả:**
+*   Danh sách sau khi...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">4969ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Danh sách sau khi sắp xếp giảm dần: [15, 10, 8, 5, 2].
+
+Tổng các phần tử: 15 + 10 + 8 + 5 + 2 = 40.</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">2604ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #007</span>
+                <span class="font-bold text-gray-900 text-base">"Thủ đô của nước Pháp là gì và nó nằm bên bờ sông nào?"</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: Thủ đô là Paris và nó nằm bên bờ sông Seine.</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Thủ đô của nước Pháp là **Paris**, và nó nằm bên bờ sông **Seine**.</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">2522ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Thủ đô nước Pháp là Paris, và thành phố nằm hai bên bờ sông Seine (sông Sen).</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">4683ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #008</span>
+                <span class="font-bold text-gray-900 text-base">"Dịch câu sau sang tiếng Anh theo phong cách trang trọng: &#39;Tôi rất lấy làm tiếc về sự chậm trễ này&#39;."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: I sincerely apologize for the delay. / Please accept my deepest apologies for the delay.</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Có một số cách để diễn đạt câu này theo phong cách trang trọng, tùy thuộc vào mức độ trang trọng cụ thể bạn muốn:
+
+1.  **I sincerely apologize for this delay.**
+    *   (Đây là cách phổ biến và phù hợ...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">8455ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">I deeply regret this delay.
+
+Alternatives (equally formal):
+- I sincerely regret this delay.
+- I regret this delay deeply.</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">7049ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #009</span>
+                <span class="font-bold text-gray-900 text-base">"Đoạn code sau có lỗi gì: &#39;for i in range(10): print(i)&#39; (trong Python nếu thiếu thụt lề)."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: Lỗi IndentationError (thiếu thụt lề cho hàm print).</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Đoạn code bạn cung cấp: `for i in range(10): print(i)`
+
+Trên thực tế, đoạn code này **không hề có lỗi** trong Python.
+
+Đây là một cú pháp hợp lệ cho một vòng lặp `for` một dòng (one-liner loop). Pytho...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">13639ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Lỗi sẽ là một lỗi thụt lề (IndentationError). Cụ thể khi viết:
+
+for i in range(10):
+print(i)
+
+Python sẽ báo:
+IndentationError: expected an indented block
+
+Vì sau dấu hai chấm (:) Python mong đợi một k...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">10432ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr class="question-row border-t-2 border-gray-100">
+    <td colspan="5" class="px-6 py-4 bg-blue-50/50">
+        <div class="flex items-start flex-col">
+            <div class="flex items-center space-x-2">
+                <span class="bg-blue-600 text-white px-2 py-0.5 rounded text-[10px] font-black">TEST CASE #010</span>
+                <span class="font-bold text-gray-900 text-base">"Nêu hai mặt lợi và hại của việc sử dụng AI trong giáo dục."</span>
+            </div>
+            <span class="text-xs text-gray-500 mt-1 italic">Target: Lợi: Cá nhân hóa học tập, hỗ trợ giáo viên. Hại: Gian lận học thuật, giảm khả năng tư duy độc lập.</span>
+        </div>
+    </td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gemini">gemini-2.5-flash</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Việc sử dụng Trí tuệ Nhân tạo (AI) trong giáo dục mang lại cả những lợi ích đáng kể lẫn những thách thức và rủi ro tiềm ẩn. Dưới đây là hai mặt lợi và hại chính:
+
+---
+
+### **Mặt Lợi (Ưu điểm)**
+
+1.  *...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">11444ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+<tr>
+    <td class="px-6 py-4 bg-white"><span class="model-tag tag-gpt5mi">gpt-5-mini</span></td>
+    <td class="px-6 py-4 text-gray-600 bg-white">Lợi:
+1. Cá nhân hóa việc học: AI có thể phân tích năng lực và phong cách học của từng học sinh để đưa ra bài tập, tốc độ và nội dung phù hợp, giúp học sinh tiến bộ nhanh hơn.
+2. Tăng hiệu quả và giảm ...</td>
+    <td class="px-6 py-4 text-center font-bold text-green-600 bg-white border-l">1.00</td>
+    <td class="px-6 py-4 text-center bg-white border-l">36909ms</td>
+    <td class="px-6 py-4 text-center bg-white border-l"><span class="px-2 py-1 rounded text-xs font-bold status-pass">PASS</span></td>
+</tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const scatterPoints = [{"x":5382,"y":100.0,"label":"gemini-2.5-flash"},{"x":5809,"y":100.0,"label":"gemini-2.5-flash"},{"x":18455,"y":100.0,"label":"gemini-2.5-flash"},{"x":9841,"y":30.0,"label":"gemini-2.5-flash"},{"x":10937,"y":100.0,"label":"gemini-2.5-flash"},{"x":4969,"y":100.0,"label":"gemini-2.5-flash"},{"x":2522,"y":100.0,"label":"gemini-2.5-flash"},{"x":8455,"y":100.0,"label":"gemini-2.5-flash"},{"x":13639,"y":100.0,"label":"gemini-2.5-flash"},{"x":11444,"y":100.0,"label":"gemini-2.5-flash"},{"x":4768,"y":100.0,"label":"gpt-5-mini"},{"x":6841,"y":100.0,"label":"gpt-5-mini"},{"x":12034,"y":100.0,"label":"gpt-5-mini"},{"x":61867,"y":30.0,"label":"gpt-5-mini"},{"x":8174,"y":100.0,"label":"gpt-5-mini"},{"x":2604,"y":100.0,"label":"gpt-5-mini"},{"x":4683,"y":100.0,"label":"gpt-5-mini"},{"x":7049,"y":100.0,"label":"gpt-5-mini"},{"x":10432,"y":100.0,"label":"gpt-5-mini"},{"x":36909,"y":100.0,"label":"gpt-5-mini"}];
+
+        const ctxScatter = document.getElementById('scatterChart').getContext('2d');
+
+        function getColor(label) {
+            if (!label) return '#6b7280';
+
+            // hash string → number
+            let hash = 0;
+            for (let i = 0; i < label.length; i++) {
+                hash = label.charCodeAt(i) + ((hash << 5) - hash);
+            }
+
+            // convert to color
+            const r = (hash >> 0) & 255;
+            const g = (hash >> 8) & 255;
+            const b = (hash >> 16) & 255;
+
+            return `rgb(${Math.abs(r)}, ${Math.abs(g)}, ${Math.abs(b)})`;
+        }
+
+        console.log("scatterPoints:", scatterPoints);
+
+        if (!Array.isArray(scatterPoints)) {
+            console.error("scatterPoints is not array");
+        }
+
+        const grouped = {};
+
+        scatterPoints.forEach(p => {
+            const key = p.label || "Unknown";
+            if (!grouped[key]) {
+                grouped[key] = [];
+            }
+            grouped[key].push({ x: p.x, y: p.y });
+        });
+
+        const datasets = Object.keys(grouped).map(label => ({
+            label: label,
+            data: grouped[label],
+            backgroundColor: getColor(label),
+            pointRadius: 14,
+            pointHoverRadius: 18,
+            borderWidth: 3,
+            borderColor: '#ffffff'
+        }));
+        new Chart(ctxScatter, {
+            type: 'scatter',
+            data: {
+                datasets: datasets
+            },
+            options: {
+                plugins: {
+                    legend: {
+                        display: true
+                    }
+                }
+            }
+        });
+    });
+    </script>
+</body>
+</html>
